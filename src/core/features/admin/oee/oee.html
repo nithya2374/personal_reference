@@ -1,0 +1,34 @@
+<div class="oee-wrapper">
+
+  <!--Header-->
+  <app-header [status]="status"></app-header>
+  <div class="oee-body">
+
+     <app-filter
+       [options]="filterOptions"
+       (filterChange)="onFilterChange($event)">
+     </app-filter>
+
+     <div class="oee-content">
+
+          <div *ngIf="errorMsg" class="error-box">
+            {{ errorMsg }}
+            <button (click)="closeError()">✖</button>
+          </div>
+
+          <!-- TOP CARDS -->
+          <app-cards [data]="cards" [loading]="loading"></app-cards>
+
+          <!-- CHARTS -->
+          <app-stats [data]="charts" [loading]="loading"></app-stats>
+
+          <!---DOWNTIME TABLE -->
+          <app-downtime *ngIf="downtimeList" [data]="downtimeList"></app-downtime>
+    
+     </div>
+  </div>
+
+</div>
+
+ 
+

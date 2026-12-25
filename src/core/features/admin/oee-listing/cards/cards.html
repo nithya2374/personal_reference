@@ -1,0 +1,59 @@
+<div class="cards-wrapper">
+
+    <!-- STATE 1: LOADING — spinner -->
+      <ng-container *ngIf="loading">
+         <div class="loading-box">
+           <p> Loading Cards...</p>
+           <div class="spinner"></div>
+         </div>
+      </ng-container>
+
+
+    <div class="cards-grid">
+
+      <!-- 2.Show data ---------->
+     <ng-container *ngIf="!loading && data">
+          <!-- Total Produced -->
+         <div class="card">
+           <p class="title">Total Produced</p>
+           <h2 class="value">{{ data.total_produced }}</h2>
+           <span class="sub">units</span>
+         </div>
+
+        <!-- Accepted -->
+        <div class="card">
+           <p class="title">Accepted</p>
+           <h2 class="value green">{{ data.accepted }}</h2>
+           <span class="sub">units</span>
+        </div>
+
+         <!-- Rejected -->
+        <div class="card">
+          <p class="title">Rejected</p>
+          <h2 class="value red">{{ data.rejected }}</h2>
+          <span class="sub">units</span>
+        </div>
+
+        <!-- Uptime -->
+        <div class="card">
+          <p class="title">Uptime</p>
+          <h2 class="value blue">{{ formatHours(data.uptime) }}</h2>
+          <span class="sub">hours</span>
+        </div>
+
+        <!-- Downtime -->
+       <div class="card">
+         <p class="title">Downtime</p>
+         <h2 class="value orange">{{ formatHours(data.downtime) }}</h2>
+         <span class="sub">hours</span>
+       </div>
+  </ng-container>
+  </div>
+
+  <!-- Loading (INSIDE GRID) -->
+   <ng-container *ngIf="!loading && !data ">
+      <div class="loading-box">No Data Available</div>  
+   </ng-container>
+
+</div>
+

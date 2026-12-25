@@ -1,0 +1,74 @@
+<div class="table-panel">
+
+  <h3 class="table-title">Limit Violations</h3>
+
+  <!---- STATE 1 : Loading ------>
+  @if (loading) {
+    <div class="table-state-container">
+      <div class="spinner"></div>
+      <span class="state-text">Loading violations...</span>
+    </div>
+  }
+
+  <!----STATE 2 : Data exists → table ------>
+  @else if (hasData) {
+    <div class="table-scroll">
+      <table class="violations-table">
+
+        <thead>
+          <tr>
+            <th>Time</th>
+            <th>Violation Type</th>
+            <th>Actual Value</th>
+            <th>Limit</th>
+            <th>Indicator</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (v of violations; track v.time) {
+            <tr>
+
+              <!-- Time -->
+              <td class="td-time">{{ v.time }}</td>
+
+              <!-- Violation type badge -->
+              <td>
+                <span class="badge" [class.badge-upper]="isUpper(v)" [class.badge-lower]="!isUpper(v)">
+                  {{ v.violation_type }}
+                </span>
+              </td>
+
+              <!-- Actual value -->
+              <td class="td-value" [class.value-upper]="isUpper(v)" [class.value-lower]="!isUpper(v)">
+                {{ v.actual_value }} °C
+              </td>
+
+              <!-- Limit -->
+              <td class="td-limit">{{ v.limit }} °C</td>
+
+              <!-- Indicator arrow -->
+              <td>
+                <span class="indicator" [class.indicator-upper]="isUpper(v)" [class.indicator-lower]="!isUpper(v)">
+                  {{ v.indicator }}
+                </span>
+              </td>
+
+            </tr>
+          }
+        </tbody>
+
+      </table>
+    </div>
+  }
+
+  <!---- STATE 3 : No data ----->
+  @else {
+    <div class="table-state-container">
+      <span class="state-text">No limit violations found</span>
+      <span class="state-subtext">All readings are within the defined limits</span>
+    </div>
+  }
+
+</div>
+

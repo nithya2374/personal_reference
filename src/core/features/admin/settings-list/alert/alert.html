@@ -1,0 +1,174 @@
+<!-- Page Header -->
+<div class="page-header">
+  <div class="header-left">
+    <button class="back-btn" (click)="goBack()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <h1 class="page-title">Alert &amp; Mail Configuration</h1>
+  </div>
+
+  <!-- Center Logo -->
+  <div class="header-center">
+    <img src="/logo.jpeg" class="header-logo" alt="Sritech Logo" />
+  </div>
+
+  <div class="header-actions">
+    <button class="logout-btn" (click)="logout()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Logout
+    </button>
+  </div>
+</div>
+
+<div class="page-wrapper" [ngClass]="{ 'fade-out': isLoggingOut }">
+
+  <!-- Toast -->
+  <div class="toast"
+    [class.toast-success]="toastType === 'success'"
+    [class.toast-error]="toastType === 'error'"
+    [class.toast-show]="toastVisible">
+    {{ toastMsg }}
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-wrap" *ngIf="loading">
+    <span class="spinner"></span> Loading configuration...
+  </div>
+
+  <ng-container *ngIf="!loading">
+
+    <!-- ═══ SECTION 1 — Alert Configuration ═══ -->
+    <div class="section-label">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="#E8760A" stroke-width="2">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+      </svg>
+      <span class="section-title">Alert Configuration</span>
+    </div>
+
+    <p class="section-sub">Configure CMMS alerts and automatic PDF report generation</p>
+
+    <!-- Alert Type Cards -->
+    <div class="card-grid">
+
+      <div class="alert-card" [class.checked]="cmmsAlerts">
+        <div class="card-top">
+          <span class="card-title">CMMS Alerts</span>
+          <input type="checkbox" [(ngModel)]="cmmsAlerts" [disabled]="!canSave" />
+        </div>
+        <p class="card-desc">Real-time maintenance alerts for equipment issues and parameter violations</p>
+        <p class="includes-label">Includes:</p>
+        <ul class="includes-list">
+          <li>Equipment failure alerts</li>
+          <li>Parameter limit violations</li>
+          <li>Immediate downtime notifications</li>
+        </ul>
+      </div>
+
+      <div class="alert-card" [class.checked]="pdfReports">
+        <div class="card-top">
+          <span class="card-title">Automatic PDF Reports</span>
+          <input type="checkbox" [(ngModel)]="pdfReports" [disabled]="!canSave" />
+        </div>
+        <p class="card-desc">Scheduled PDF reports for OEE and production data</p>
+        <p class="includes-label">Includes:</p>
+        <ul class="includes-list">
+          <li>OEE performance reports</li>
+          <li>Production analytics</li>
+          <li>Scheduled delivery</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ═══ SECTION 2 — Report Frequency ═══ -->
+    <div class="section-card">
+      <p class="field-title">Report Frequency</p>
+      <p class="field-sub">Configure how often PDF reports should be generated and sent</p>
+
+      <label class="field-label">Frequency</label>
+      <select [(ngModel)]="frequency" [disabled]="!canSave">
+        <option *ngFor="let f of frequencies" [value]="f">{{ f }}</option>
+      </select>
+
+      <button class="btn-save"
+        *ngIf="canSave"
+        [disabled]="saveLoading"
+        (click)="onSaveConfig()">
+        {{ saveLoading ? 'Saving...' : 'Save Alert Configuration' }}
+      </button>
+    </div>
+
+    <!-- ═══ SECTION 3 — Email Recipients ═══ -->
+    <div class="section-card">
+      <p class="field-title">Email Recipients</p>
+      <p class="field-sub">Manage users who will receive alerts and reports</p>
+
+      <!-- Add Recipient Row (admin only) -->
+      <div class="add-row" *ngIf="canAddRecipient">
+        <select [(ngModel)]="selectedUser" class="user-select">
+          <option value="">Select user to add</option>
+          <option *ngFor="let u of availableUsers" [value]="u.id">
+            {{ u.name }} — {{ u.email }}
+          </option>
+        </select>
+        <button class="btn-add"
+          [disabled]="!selectedUser || addLoading"
+          (click)="onAddRecipient()">
+          {{ addLoading ? 'Adding...' : 'Add Recipient' }}
+        </button>
+      </div>
+
+      <p class="field-label" style="margin-top: 16px;">Current Recipients</p>
+
+      <div class="recipients-list">
+        <div class="empty-state" *ngIf="recipients.length === 0">
+          No recipients added yet.
+        </div>
+        <div class="recipient-row" *ngFor="let r of recipients">
+          <div>
+            <p class="r-name">{{ r.name }}</p>
+            <p class="r-email">{{ r.email }}</p>
+          </div>
+          <button class="btn-remove"
+            *ngIf="canRemove"
+            [disabled]="removingId === r.id"
+            (click)="onRemoveRecipient(r.id)">
+            {{ removingId === r.id ? 'Removing...' : 'Remove' }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ SECTION 4 — Alert Types Info Box ═══ -->
+    <div class="info-box">
+      <p class="info-title">Alert Types</p>
+      <ul class="info-list">
+        <li><strong>CMMS Alerts:</strong> Maintenance alerts for equipment issues</li>
+        <li><strong>PDF Reports:</strong> Automated OEE and production reports</li>
+        <li><strong>Parameter Violations:</strong> Alerts when parameters exceed limits</li>
+        <li><strong>Downtime Notifications:</strong> Immediate alerts for machine downtime</li>
+      </ul>
+    </div>
+
+  </ng-container>
+
+
+  <footer class="footer">
+    <p class="footer-text">© 2026 Sritech Engineering. All rights reserved.</p>
+  </footer>
+
+  
+</div>
+

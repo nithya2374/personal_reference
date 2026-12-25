@@ -1,0 +1,85 @@
+<div class="filter-panel">
+
+  <h3 class="filter-title">Filters</h3>
+
+  <!-- Loading skeleton when options not yet loaded -->
+
+  @if (!options ) {
+    <div class="filter-skeleton">
+      @for (i of [1,2,3,4]; track i) {
+        <div class="skeleton-item">
+          <div class="skeleton-label"></div>
+          <div class="skeleton-select"></div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-------- Filter dropdowns -------->
+  @if (options) {
+
+    <!-- Machine ------->
+    <div class="filter-group">
+      <label class="filter-label">Machine</label>
+      <div class="select-wrapper">
+        <select class="filter-select"
+          [value]="selectedMachine"
+          (change)="onMachineChange($any($event.target).value)">
+          @for (m of options.machines; track m) {
+            <option [value]="m">{{ m }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <!-- Parameter ------->
+    <div class="filter-group">
+      <label class="filter-label">Parameter</label>
+      <div class="select-wrapper">
+        <select class="filter-select"
+          [value]="selectedParameter"
+          (change)="onParameterChange($any($event.target).value)">
+          @for (p of options.parameters; track p) {
+            <option [value]="p">{{ p }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <!-- Shift ------->
+    <div class="filter-group">
+      <label class="filter-label">Shift</label>
+       @if (!options.shifts.length) {
+          <div class="no-data">
+            No shifts available. Please add shifts in DB.
+          </div>
+       } @else {
+      <div class="select-wrapper">
+        <select class="filter-select"
+          [value]="selectedShift"
+          (change)="onShiftChange($any($event.target).value)">
+          @for (s of options.shifts; track s.shift_name) {
+            <option [value]="s.shift_name">{{ shiftLabel(s) }}</option>
+          }
+        </select>
+      </div>
+     }
+    </div>
+
+    <!-- DATE (Calendar) -->
+    <div class="filter-group">
+      <label class="filter-label">Date</label>
+      <div class="select-wrapper">
+         <input 
+            type="date" 
+            class="filter-select"
+            [(ngModel)]="selectedDate"/>
+      </div>
+    </div>
+
+    <!-- Apply Button -->
+    <button class="apply-btn" (click)="emit()">Apply</button>
+  }
+  
+</div>
+

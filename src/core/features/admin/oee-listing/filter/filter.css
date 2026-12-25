@@ -1,0 +1,155 @@
+
+/* ADD at top of filter.component.css */
+:host {
+  display: block;
+  width: 260px;
+  flex-shrink: 0;
+  align-self: flex-start;
+  min-width: 260px;  
+  max-width: 260px;  
+  overflow: visible;
+}
+
+.no-data {
+  font-size: 13px;
+  color: #6b7280;
+  background: #f9fafb;
+  border: 1px dashed #e5e7eb;
+  border-radius: 6px;
+  padding: 10px;
+  text-align: center;
+}
+
+/* ── Filter Panel ── */
+.filter-panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 24px 20px;
+  width: 100%;
+  min-width: unset;
+  min-height:320px;
+}
+
+/* ── Title ───────────────────────────────────────────────────────── */
+.filter-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 24px 0;
+}
+
+/* ── Each filter group ───────────────────────────────────────────── */
+.filter-group {
+  margin-bottom: 20px;
+}
+
+.filter-group:last-child {
+  margin-bottom: 0;
+}
+
+/* ── Label ───────────────────────────────────────────────────────── */
+.filter-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+/* ── Select wrapper (for custom arrow) ──────────────────────────── */
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* ── Select ──────────────────────────────────────────────────────── */
+.filter-select {
+  width: 100%;
+  padding: 10px 30px 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  color: #111827;
+  cursor: pointer;
+  outline: none;
+  appearance: none;          /* hide default browser arrow */
+  -webkit-appearance: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  box-sizing: border-box;
+}
+
+.filter-select:hover {
+  border-color: #d1d5db;
+}
+
+.filter-select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.apply-btn {
+  width: 100%;
+  padding: 10px;
+  background: #3b82f6;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s ease;
+}
+
+.apply-btn:hover {
+  background: #2563eb;
+}
+
+/* ── Custom chevron arrow ────────────────────────────────────────── */
+.select-arrow {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #9ca3af;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Skeleton loader ─────────────────────────────────────────────── */
+.filter-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.skeleton-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.skeleton-label {
+  height: 12px;
+  width: 60px;
+  background: #f3f4f6;
+  border-radius: 4px;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.skeleton-select {
+  height: 36px;
+  width: 100%;
+  background: #f3f4f6;
+  border-radius: 8px;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 1;   }
+  50%       { opacity: 0.5; }
+}

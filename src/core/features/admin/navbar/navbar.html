@@ -1,0 +1,51 @@
+<nav class="navbar">
+
+  <!-- Left — Logo + App Name -->
+  <div class="nav-left">
+    <div class="nav-brand">
+      <span class="brand-title">Manufacturing Monitoring Tool</span>
+      <span class="brand-sub">Production Management System</span>
+    </div>
+  </div>
+
+  <!-- Center — Logo -->
+  <div class="nav-center">
+    <img src="/logo.jpeg" class="nav-logo" alt="Sritech Logo" />
+  </div>
+
+  <!-- Right — User, Help, Logout -->
+  <div class="nav-right">
+
+    <!-- User Pill -->
+    <div class="user-pill">
+      <div class="user-avatar">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+          stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <circle cx="9" cy="10" r="2"/>
+          <path d="M15 8h2M15 12h2M5 16c0-2 2-3 4-3s4 1 4 3"/>
+        </svg>
+      </div>
+      <div class="user-info">
+        <span class="user-name">{{ userName }}</span>
+        <span class="user-role">{{ userRole }}</span>
+      </div>
+    </div>
+
+    <!-- Logout Button -->
+    <button class="nav-btn logout" (click)="logout()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Logout
+    </button>
+
+  </div>
+</nav>
+
+

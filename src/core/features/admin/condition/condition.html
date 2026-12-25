@@ -1,0 +1,44 @@
+<div class="condition-wrapper" [ngClass]="{ 'fade-out': isLoggingOut }">
+    <app-header (logoutClicked)="onLogout()"></app-header>
+
+    <div class="condition-body">
+
+        <aside class="condition-sidebar">
+           <app-filter
+             [options]="filterOptions"
+             (filterChange)="onFilterChange($event)">
+           </app-filter>
+
+           <app-temp
+             [loading]="loading"
+             [paramInfo]="paramInfo">
+           </app-temp>
+        </aside>
+
+        <!----Right Content : Graph + Table ----->
+       <div class="condition-content">
+          <app-graph
+           [loading]="loading"
+           [chartData]="chartData"
+           [upperLimit]="upperLimit"
+           [lowerLimit]="lowerLimit"
+           [parameterName]="paramInfo?.name ?? ''">
+          </app-graph>
+
+          <app-table [loading]="loading" [violations]="violations"> </app-table>
+          
+       </div>
+
+    </div>
+
+
+     <!-- Footer -->
+    <footer class="footer">
+      <p class="footer-text">© 2026 Sritech Engineering. All rights reserved.</p>
+    </footer>
+    
+</div>
+
+ 
+
+

@@ -1,0 +1,78 @@
+<div class="downtime-card">
+
+  <h3 class="title">Downtime Details</h3>
+
+    <div *ngIf="!data ||data.length === 0" class="empty-box">
+      No Downtime Data Available
+    </div>
+
+    <div *ngIf="successMsg"  [class.closing]="isToastClosing" class="toast">
+      {{ successMsg }}
+    </div>
+
+  <!-- Table -->
+  <table *ngIf="data.length" class="table">
+    <thead>
+      <tr>
+        <th>Start Time</th>
+        <th>End Time</th>
+        <th>Machine</th>
+        <th>Duration</th>
+        <th>Alarm Type</th>
+        <th>Alarm Code</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let row of data">
+
+        <td>{{ formatTime(row.start_time) }}</td>
+        <td>{{ formatTime(row.end_time) }}</td>
+        <td>{{ row.machine_name }}</td>
+        <td>{{ row.duration }} min</td>
+        <td>{{ row.alarm_type || '-' }}</td>
+        <td>{{ row.alarm_code || '-' }}</td>
+
+        <!-- Edit Icon -->
+        <td>
+          <button class="edit-btn" (click)="onEdit(row)">
+            ✏️
+          </button>
+        </td>
+
+      </tr>
+    </tbody>
+  </table>
+  
+</div>
+
+
+<div *ngIf="showPopup  && selectedDowntime" class="modal-overlay" (click)="closePopup()">
+
+  <div class="modal"  [class.closing]="isClosing" (click)="$event.stopPropagation()">
+
+    <h3>Edit Downtime</h3>
+
+    <label>Start Time</label>
+    <input type="time" [(ngModel)]="selectedDowntime.start_time" />
+
+    <label>End Time</label>
+    <input type="time" [(ngModel)]="selectedDowntime.end_time" />
+
+    <label>Duration</label>
+    <input type="number" min="0" [(ngModel)]="selectedDowntime.duration" />
+
+    <div *ngIf="errorMsg" class="error-text">
+         {{ errorMsg }}
+    </div>
+
+    <div class="actions">
+      <button (click)="saveDowntime()">Save</button>
+      <button class="cancel" (click)="closePopup()">Cancel</button>
+    </div>
+
+  </div>
+
+</div>
+

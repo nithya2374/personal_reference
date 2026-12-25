@@ -1,0 +1,83 @@
+<div class="settings-wrapper">
+
+  <!-- Header -->
+  <div class="settings-header">
+    <div class="header-left">
+       <button class="back-btn" (click)="goBack()">
+         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" 
+           stroke="currentColor" stroke-width="2" 
+           stroke-linecap="round" stroke-linejoin="round">
+           <polyline points="15 18 9 12 15 6"/>
+         </svg>
+       </button>
+
+         <div class="header-title-group">
+           <h1 class="header-title">Admin Settings</h1>
+           <span class="header-subtitle">Configure system and manage data</span>
+         </div>
+    </div>
+
+
+    <!-- Center — Logo -->
+    <div class="header-center">
+      <img src="/logo.jpeg" class="header-logo" alt="Sritech Logo" />
+    </div>
+
+
+    <!-- Right : user pill + logout -->
+    <div class="header-right">
+
+      <!-- User pill -->
+      <div class="user-pill">
+        <div class="user-avatar">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <circle cx="9" cy="10" r="2"/>
+            <path d="M15 8h2M15 12h2M5 16c0-2 2-3 4-3s4 1 4 3"/>
+          </svg>
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ userName }}</span>
+          <span class="user-role">{{ userRole }}</span>
+        </div>
+      </div>
+
+
+    <button class="nav-btn logout" (click)="logout()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2"
+           stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span class="logout-text">Logout</span>
+    </button>
+</div>
+</div>
+
+  <!-- Cards Grid -->
+<div class="settings-content">
+  <div class="pages-grid">
+
+    <ng-container *ngFor="let page of pages">
+       <div
+         *appPermission="page.permission"
+         class="page-card"
+         (click)="openPage(page.route)">
+         <span class="page-label">{{ page.label }}</span>
+       </div>
+    </ng-container>
+
+  </div>
+</div>
+
+
+<!-- Footer -->
+  <footer class="footer">
+    <p class="footer-text">© 2026 Sritech Engineering. All rights reserved.</p>
+  </footer>
+  
+</div>

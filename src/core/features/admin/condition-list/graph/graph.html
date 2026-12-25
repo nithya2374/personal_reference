@@ -1,0 +1,32 @@
+<div class="graph-panel">
+
+  <!-- Title -->
+  <h3 class="graph-title">
+    Parameter Timeline
+    @if (parameterName) { <span class="graph-title-param">— {{ parameterName }}</span> }
+  </h3>
+
+  <!---- Loading ----->
+  @if (loading) {
+    <div class="graph-state-container">
+      <div class="spinner"></div>
+      <span class="state-text">Loading chart...</span>
+    </div>
+  }
+
+  <!-- Data exists → canvas ----->
+  @else if (hasData) {
+    <div class="chart-wrapper">
+      <canvas #chartCanvas></canvas>
+    </div>
+  }
+
+  <!--No data ---->
+  @else {
+    <div class="graph-state-container">
+      <span class="state-text">No Data Available for the Selected Filters</span>
+    </div>
+  }
+
+</div>
+

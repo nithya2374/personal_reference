@@ -1,0 +1,60 @@
+<div class="charts-wrapper">
+
+   <!-- LOADING -->
+  <ng-container *ngIf="loading">
+    <div class="loading-box">
+      Loading charts...
+    </div>
+  </ng-container>
+
+    <!-- If data exists -->
+  <ng-container *ngIf="!loading && data">
+    
+    <div class="charts-grid">
+
+       <div class="chart-card">
+         <p class="title">Availability</p>
+         <div class="chart-wrapper">
+            <canvas id="availabilityChart"></canvas>
+            <div class="center-text">{{ data.availability }}%</div>
+         </div>
+       </div>
+
+      <div class="chart-card">
+         <p class="title">Performance</p>
+         <div class="chart-wrapper">
+            <canvas id="performanceChart"></canvas>
+            <div class="center-text">{{ data.performance }}%</div>
+         </div>
+      </div>
+
+      <div class="chart-card">
+          <p class="title">Quality</p>
+          <div class="chart-wrapper">
+             <canvas id="qualityChart"></canvas>
+             <div class="center-text">{{ data.quality }}%</div>
+          </div>
+      </div>
+
+      <div class="chart-card">
+         <p class="title">OEE</p>
+         <div class="chart-wrapper">
+            <canvas id="oeeChart"></canvas>
+            <div class="center-text">{{ data.oee }}%</div>
+         </div>
+       </div>
+
+      </div> 
+
+    </ng-container>
+
+   <!--  NO DATA -->
+   <ng-container *ngIf="!loading && !data">
+      <div class="loading-box">
+         No Chart Data Available
+      </div>
+   </ng-container>
+
+</div>
+ 
+

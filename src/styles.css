@@ -1,0 +1,11 @@
+/* You can add global styles to this file, and also import other style files */
+/* Check if this exists in styles.css already */
+body {
+  margin: 0;   /* ← this kills the side gap */
+  padding: 0;
+  transition: opacity 240ms ease-in-out;
+}
+
+body.page-logout-transition {
+  opacity: 0;
+}

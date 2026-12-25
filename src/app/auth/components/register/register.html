@@ -1,0 +1,61 @@
+<div class="toast"
+  [class.toast-success]="toastType === 'success'"
+  [class.toast-error]="toastType === 'error'"
+  [class.toast-show]="toastVisible">
+  <span class="toast-icon">{{ toastType === 'success' ? '✓' : '✕' }}</span>
+  {{ toastMsg }}
+</div>
+
+<div class="auth-wrapper">
+<div class="auth-card">
+      <h2>Create Account</h2>
+      <p class="subtitle">Register a new employee account</p>
+ 
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" [(ngModel)]="form.name" placeholder="John Doe" />
+      </div>
+ 
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" [(ngModel)]="form.username" placeholder="john_doe" />
+      </div>
+ 
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="form.email" placeholder="john@example.com" />
+      </div>
+ 
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="text" [(ngModel)]="form.phone_number" placeholder="+91 98765 43210" />
+      </div>
+ 
+      <div class="form-group">
+        <label>Employee ID</label>
+        <input type="text" [(ngModel)]="form.employee_id" placeholder="EMP001" />
+      </div>
+ 
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" [(ngModel)]="form.password" placeholder="Min 10 chars, number & special char" />
+      </div>
+
+      <!-- <div class="form-group">
+        <label>Role</label>
+        <input type="text" [(ngModel)]="form.role" placeholder="e.g. Employee" />
+      </div> -->
+ 
+      <button class="btn" (click)="onSubmit()" [disabled]="loading">
+        {{ loading ? 'Registering...' : 'Register' }}
+      </button>
+
+       <div class="divider"></div>
+
+       <p class="login-row">
+           Already have an account?
+          <a routerLink="/login">Login</a>
+       </p>
+
+</div>
+</div>

@@ -1,0 +1,146 @@
+/* -----Outer panel --------*/
+.table-panel {
+  background:    #ffffff;
+  border:        1px solid #e9ecef;
+  border-radius: 16px;
+  padding:       24px;
+  width:         100%;
+  box-sizing:    border-box;
+}
+
+/*----- Title ------- */
+.table-title {
+  font-size:   15px;
+  font-weight: 600;
+  color:       #212529;
+  margin:      0 0 20px 0;
+}
+
+/* ----Scrollable wrapper (prevents overflow on small screens) ----*/
+.table-scroll {
+  width:      100%;
+  overflow-x: auto;
+}
+
+/* ----Table base ---- */
+.violations-table {
+  width:           100%;
+  border-collapse: collapse;
+  font-size:       13px;
+  white-space:     nowrap;
+}
+
+/* ---- Header row ------ */
+.violations-table thead tr {
+  border-bottom: 2px solid #f1f3f5;
+}
+
+.violations-table th {
+  text-align:     left;
+  padding:        10px 16px;
+  font-size:      12px;
+  font-weight:    600;
+  color:          #868e96;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* ---- Body rows ---- */
+.violations-table tbody tr {
+  border-bottom: 1px solid #f1f3f5;
+  transition:    background 0.15s ease;
+}
+
+.violations-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.violations-table tbody tr:hover {
+  background: #f8f9fa;
+}
+
+.violations-table td {
+  padding: 14px 16px;
+  color:   #495057;
+}
+
+/* ----Time column ------- */
+.td-time {
+  font-weight: 500;
+  color:       #212529 !important;
+}
+
+/* ---- Actual value coloured by type ---- */
+.value-upper { color: #e03131 !important; font-weight: 600; }
+.value-lower { color: #1971c2 !important; font-weight: 600; }
+
+/* ---- Limit column ---- */
+.td-limit {
+  color: #868e96 !important;
+}
+
+/* ---- Violation type badge ---- */
+.badge {
+  display:       inline-block;
+  padding:       4px 10px;
+  border-radius: 20px;
+  font-size:     12px;
+  font-weight:   500;
+}
+
+.badge-upper {
+  background: #fff5f5;
+  color:      #e03131;
+  border:     1px solid #ffc9c9;
+}
+
+.badge-lower {
+  background: #e7f5ff;
+  color:      #1971c2;
+  border:     1px solid #a5d8ff;
+}
+
+/* ---- Indicator arrow ---- */
+.indicator {
+  font-size:   16px;
+  font-weight: 700;
+}
+
+.indicator-upper { color: #e03131; }
+.indicator-lower { color: #1971c2; }
+
+/* ---- Shared state container ---- */
+.table-state-container {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  justify-content: center;
+  gap:             10px;
+  padding:         48px 16px;
+}
+
+.state-text {
+  font-size:   14px;
+  font-weight: 500;
+  color:       #495057;
+}
+
+.state-subtext {
+  font-size: 12px;
+  color:     #adb5bd;
+}
+
+/* ---- Spinner ---- */
+.spinner {
+  width:         32px;
+  height:        32px;
+  border:        3px solid #e9ecef;
+  border-top:    3px solid #7950f2;
+  border-radius: 50%;
+  animation:     spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+

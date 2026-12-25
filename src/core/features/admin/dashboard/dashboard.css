@@ -1,0 +1,192 @@
+/* { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }*/
+
+:host {
+  display:        flex;
+  flex-direction: column;
+  min-height:     100vh;
+  background:     #eef0f8;
+}
+
+.dashboard-wrapper {
+  background:     #eef0f8;
+  padding:        4.5rem 3rem 2.5rem;
+  flex:           1;
+  display:        flex;
+  flex-direction: column;
+  align-items:    center;
+  gap: 1.75rem;
+}
+
+/*----- Welcome------- */
+.welcome-section {
+  text-align: center;
+  width:         100%;
+  max-width:     1000px;
+}
+
+.welcome-title {
+  font-size:   2rem;
+  font-weight: 700;
+  color:       #111827;
+  margin:      0 0 0.4rem;
+  letter-spacing: -0.02em;
+}
+
+.welcome-sub {
+  font-size: 0.9rem;
+  color:     #9ca3af;
+  margin:      0;
+}
+
+/*----- Cards Grid------- */
+.cards-grid {
+  display:               grid;
+  /* grid-template-columns: repeat(3, minmax(0, 1fr));* -----for 3 Cards/
+  /* after — auto-fit centers cards based on count */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+  gap:                   1.25rem;
+  width:                 100%;
+  max-width:             1000px;
+  margin:                0 auto;
+  justify-content:       center;
+}
+
+/*------ Individual Card------ */
+.module-card {
+  background:     #ffffff;
+  border-radius:  20px;
+  border:         1px solid #e2e4f0;
+  padding:        2.25rem 2rem 2rem;
+  display:        flex;
+  flex-direction: column;
+  gap:            0.65rem;
+  cursor:         default;
+  transition:     transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow:     0 2px 8px rgba(0, 0, 0, 0.04);
+  animation:      fadeUp 0.35s ease both;
+}
+
+.module-card:hover {
+  transform:    translateY(-4px);
+  box-shadow: 0 14px 32px rgba(99, 102, 241, 0.12);
+  border-color: #d1d5db;
+}
+
+/* -----Card Icon ------*/
+.card-icon {
+  width:         68px;
+  height:        68px;
+  border-radius: 18px;
+  display:       flex;
+  align-items:   center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-bottom: 1rem;
+}
+
+.icon-blue   { background: #eff6ff; color: #2563eb;}
+.icon-green  { background: #f0fdf4; color: #16a34a;  }
+.icon-purple { background: #faf5ff; color: #7c3aed;}
+.icon-orange { background: #fff7ed; color: #ea580c}
+.icon-red    { background: #fff1f2; color: #dc2626; }
+.icon-teal   { background: #f0fdfa; color: #0d9488;}
+ 
+/* ---------Card Text------ */
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.card-desc {
+  font-size: 0.95rem;
+  color:       #6b7280;
+  margin:      0 0 0.5rem;
+  line-height: 1.6;
+  flex:        1;
+  
+}
+
+/*------ Open Button------ */
+.open-btn {
+  margin-top:      0.75rem;
+  padding:         0.6rem 1rem;
+  background:      #2563eb;
+  border:          none;
+  border-radius:   12px;
+  font-size:       0.95rem;
+  font-weight:     600;
+  color:           #ffffff;
+  cursor:          pointer;
+  transition:      background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  width:           100%;
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  gap:             6px;
+  letter-spacing:  0.01em;
+}
+ 
+.open-btn:hover {
+  background:  #1d4ed8;
+  box-shadow:  0 5px 16px rgba(37, 99, 235, 0.35);
+  transform:   translateY(-1px);
+}
+ 
+.open-btn:active {
+  transform:   translateY(0);
+  background:  #1e40af;
+  box-shadow:  none;
+}
+
+ 
+/* ═══ ANIMATION ═══ */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to   { opacity: 0; transform: translateY(-16px); }
+}
+
+.dashboard-wrapper.fade-out {
+  animation: fadeOut 0.3s ease forwards;
+}
+
+/* ═══ RESPONSIVE ═══ */
+
+/* Tablet — 2 column cards */
+@media (max-width: 900px) {
+  .cards-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Mobile — 1 column, smaller text */
+@media (max-width: 600px) {
+  .dashboard-wrapper { padding: 1.5rem 1rem; }
+  .cards-grid        { grid-template-columns: 1fr; }
+  .welcome-title     { font-size: 1.5rem; }
+  .help-banner       { flex-direction: column; align-items: flex-start; }
+  .help-btn          { width: 100%; text-align: center; }
+}
+
+/*---static----*/
+.footer {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  padding:         1.5rem;
+  margin-top:      auto;
+  text-align:      center;
+  width:           100%;
+}
+
+.footer-text {
+  font-size: 0.875rem;
+  color:     black;
+  margin:    0;
+}

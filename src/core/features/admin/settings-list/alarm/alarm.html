@@ -1,0 +1,165 @@
+<!-- Page Header -->
+<div class="page-header">
+  <div class="header-left">
+    <button class="back-btn" (click)="goBack()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <h1 class="page-title">Alarms</h1>
+  </div>
+
+
+  <!-- Center Logo -->
+  <div class="header-center">
+    <img src="/logo.jpeg" class="header-logo" alt="Sritech Logo" />
+  </div>
+
+  <div class="header-actions">
+    <button class="add-btn" *appPermission="'Alarm Details:create'" (click)="openAddModal()">
+      + Add Alarm
+    </button>
+    <button class="logout-btn" (click)="logout()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+      Logout
+    </button>
+  </div>
+</div>
+
+<div class="page-wrapper">
+
+  <!-- Toast -->
+  <div class="toast"
+    [class.toast-success]="toastType === 'success'"
+    [class.toast-error]="toastType === 'error'"
+    [class.toast-show]="toastVisible">
+    {{ toastMsg }}
+  </div>
+
+  <!-- Table Card -->
+  <div class="card">
+    <h2 class="card-heading">All Alarms</h2>
+    <div class="loading-text" *ngIf="loading">Loading alarms...</div>
+
+    <table class="data-table" *ngIf="!loading">
+      <thead>
+        <tr>
+          <th>Alarm Name</th>
+          <th>Alarm Number</th>
+          <th>Alarm Type</th>
+          <th>Alarm Code</th>
+          <th *appPermission="'Alarm Details:edit'">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let alarm of alarms">
+          <td>{{ alarm.alarm_name }}</td>
+          <td>{{ alarm.alarm_number }}</td>
+          <td>{{ alarm.alarm_type }}</td>
+          <td>{{ alarm.alarm_code }}</td>
+
+          <td class="action-cell" *appPermission="'Alarm Details:edit'">
+            <button class="icon-btn edit-btn"
+              *appPermission="'Alarm Details:edit'"
+              (click)="openEditModal(alarm)" title="Edit">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+              </svg>
+            </button>
+
+            <button class="icon-btn delete-btn"
+              *appPermission="'Alarm Details:delete'"
+              (click)="confirmDelete(alarm.id!)" title="Delete">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                <path d="M10 11v6M14 11v6"/>
+                <path d="M9 6V4h6v2"/>
+              </svg>
+            </button>
+          </td>
+        </tr>
+
+        <tr *ngIf="alarms.length === 0">
+          <td colspan="5" class="empty-cell">No alarms found. Click Add Alarm to create one.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══ ADD / EDIT MODAL ═══ -->
+  <div class="modal-overlay" *ngIf="showModal" [class.closing]="isClosing" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+
+      <div class="modal-header">
+        <h3>{{ isEditing ? 'Edit Alarm' : 'Add Alarm' }}</h3>
+        <button class="close-btn" (click)="closeModal()">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="field-row">
+          <div class="field-group">
+            <label>Alarm Name</label>
+            <input type="text" [(ngModel)]="form.alarm_name" placeholder="High Temp" />
+          </div>
+          <div class="field-group">
+            <label>Alarm Number</label>
+            <input type="text" [(ngModel)]="form.alarm_number" placeholder="ALM-001" />
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field-group">
+            <label>Alarm Type</label>
+            <input type="text" [(ngModel)]="form.alarm_type" placeholder="Critical" />
+          </div>
+          <div class="field-group">
+            <label>Alarm Code</label>
+            <input type="text" [(ngModel)]="form.alarm_code" placeholder="E001" />
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="cancel-btn" (click)="closeModal()">Cancel</button>
+        <button class="save-btn" (click)="saveAlarm()" [disabled]="saving">
+          {{ saving ? 'Saving...' : isEditing ? 'Update' : 'Add Alarm' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══ DELETE CONFIRMATION POPUP ═══ -->
+  <div class="modal-overlay" *ngIf="deleteConfirmId !== null" [class.closing]="isDeleteClosing" (click)="cancelDelete()">
+    <div class="confirm-modal" (click)="$event.stopPropagation()">
+
+      <div class="confirm-icon">🗑️</div>
+      <h3 class="confirm-title">Delete Alarm</h3>
+      <p class="confirm-msg">Are you sure you want to delete this alarm? This action cannot be undone.</p>
+
+      <div class="confirm-actions">
+        <button class="cancel-btn" (click)="cancelDelete()">Cancel</button>
+        <button class="delete-confirm-btn" (click)="deleteAlarm(deleteConfirmId!)">Delete</button>
+      </div>
+
+    </div>
+  </div>
+
+
+  <footer class="footer">
+    <p class="footer-text">© 2026 Sritech Engineering. All rights reserved.</p>
+  </footer>
+  
+</div>

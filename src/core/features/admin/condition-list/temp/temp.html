@@ -1,0 +1,48 @@
+<div class="temp-panel">
+
+<!----- Loading → spinner ------->
+@if (loading) {
+  <div class="state-container">
+    <div class="spinner"></div>
+    <span class="state-text">Loading...</span>
+  </div>
+}
+
+<!----- Data exists → show cards ─----->
+@else if (!loading && paramInfo) {
+
+  <!-- Parameter Card -->
+  <div class="info-row">
+    <span class="card-label">Parameter</span>
+    <span class="card-value name">{{ paramInfo.name }}</span>
+    <span class="card-unit">{{ paramInfo.unit }}</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Upper Limit Card -->
+  <div class="info-row">
+    <span class="card-label">Upper Limit</span>
+    <span class="card-value upper">{{ paramInfo.upper_limit }}</span>
+    <span class="card-unit">{{ paramInfo.unit }}</span>
+  </div>
+
+  <div class="divider"></div>
+  
+  <!-- Lower Limit Card -->
+  <div class="info-row">
+    <span class="card-label">Lower Limit</span>
+    <span class="card-value lower">{{ paramInfo.lower_limit }}</span>
+    <span class="card-unit">{{ paramInfo.unit }}</span>
+  </div>
+
+}
+
+<!----- No data → empty state ------>
+@else {
+  <div class="state-container">
+    <span class="state-text">No data available</span>
+  </div>
+}
+
+</div>

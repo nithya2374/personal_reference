@@ -1,0 +1,157 @@
+/*--- Layout --- */
+
+*, *::before, *::after {
+  box-sizing: border-box; /* padding never causes overflow again */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+.oee-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  background: #eef0f8;
+  font-family: 'Inter', sans-serif;
+  animation: pageIn 0.4s ease forwards;
+}
+
+.oee-body {
+  display: flex;
+  gap: 24px;
+  padding: 20px;
+  flex: 1;
+  align-items: flex-start;
+  box-sizing: border-box; /* ← ADD */
+  width: 100%;     
+}
+
+
+/*-----Main Content-----*/
+.oee-content {
+  flex: 1;
+  min-width: 0; 
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 20px;
+  overflow: hidden;
+}
+
+
+/* -----Error Box ------- */
+.error-box {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+app-filter {
+  flex: 0 0 300px;
+  min-width: 280px;
+  padding-right: 33px;
+  border-right: 1px solid #e5e7eb;
+}
+
+/* -----Cards (Top Row) ----- */
+app-cards {
+  display: block;
+  width: 100%;
+}
+
+/* ------ Charts Row ------- */
+app-stats {
+  display: block;
+  width: 100%;
+}
+
+/* ------ Downtime Table Section ------- */
+app-downtime {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  display: block;
+  width: 100%;
+}
+
+/* ----- Empty State (Downtime) ----- */
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* ---Loading Stat----- */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 80px 24px;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #22c55e;
+  border-radius: 50%;
+  animation: spin 0.75s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ------ Responsive -------*/
+@media (max-width: 1024px) {
+
+  .oee-body {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  app-filter {
+    width: 100%;
+  }
+
+  app-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  app-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+
+  app-cards {
+    grid-template-columns: 1fr;
+  }
+
+  app-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ═══ PAGE TRANSITION ANIMATION ═══ */
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+

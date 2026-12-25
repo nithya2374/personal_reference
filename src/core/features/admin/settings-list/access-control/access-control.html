@@ -1,0 +1,124 @@
+<!-- Header -->
+<div class="settings-header">
+  <div class="header-left">
+    <button class="back-btn" (click)="goBack()">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="15 18 9 12 15 6"/>
+      </svg>
+    </button>
+    <h1 class="header-title">Access Control</h1>
+  </div>
+
+   <!-- Center — Logo -->
+  <div class="nav-center">
+    <img src="/logo.jpeg" class="nav-logo" alt="Sritech Logo" />
+  </div>
+
+  <button class="logout-btn" (click)="logout()">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" stroke-width="2"
+      stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+      <polyline points="16 17 21 12 16 7"/>
+      <line x1="21" y1="12" x2="9" y2="12"/>
+    </svg>
+    Logout
+  </button>
+</div>
+
+<div class="ac-wrapper" [class.page-visible]="pageVisible">
+
+  <!-- Toast -->
+  <div class="toast"
+    [class.toast-success]="toastType === 'success'"
+    [class.toast-error]="toastType === 'error'"
+    [class.toast-show]="toastVisible">
+    {{ toastMsg }}
+  </div>
+
+  <!-- Role Selector Card -->
+  <div class="card">
+    <h2 class="card-heading">Role-Based Access Control</h2>
+    <div class="field-group">
+      <label class="field-label">Select Role</label>
+      <select
+        class="role-select"
+        [(ngModel)]="selectedRole"
+        (ngModelChange)="onRoleChange()">
+        <option *ngFor="let role of roles" [value]="role">{{ role }}</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Permissions Card — always present, never disappears -->
+  <div class="card perm-card" [class.fade-out]="!tableVisible">
+
+    <div class="table-header">
+      <h2 class="card-heading">Page Permissions for {{ selectedRole }}</h2>
+      <button class="save-btn" (click)="saveChanges()" [disabled]="saving || loading">
+        {{ saving ? 'Saving...' : 'Save Changes' }}
+      </button>
+    </div>
+
+    <!-- State 1: Loading -->
+    <div class="loading-text" *ngIf="loading">
+      Loading permissions...
+    </div>
+
+    <!-- State 2: Data exists -->
+    <table class="perm-table" *ngIf="!loading && permissions.length > 0">
+      <thead>
+        <tr>
+          <th class="col-page">Page</th>
+          <th class="col-action">View</th>
+          <th class="col-action">Create</th>
+          <th class="col-action">Edit</th>
+          <th class="col-action">Delete</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let perm of permissions">
+          <td class="page-name">{{ perm.page }}</td>
+          <td class="check-cell">
+            <input type="checkbox" [(ngModel)]="perm.view" />
+          </td>
+          <td class="check-cell">
+            <input type="checkbox" [(ngModel)]="perm.create" />
+          </td>
+          <td class="check-cell">
+            <input type="checkbox" [(ngModel)]="perm.edit" />
+          </td>
+          <td class="check-cell">
+            <input type="checkbox" [(ngModel)]="perm.delete" />
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- State 3: No data -->
+    <div class="empty-state" *ngIf="!loading && permissions.length === 0">
+      No permissions found for this role.
+    </div>
+
+  </div>
+
+  <!-- Guidelines — always fixed at bottom, never moves -->
+  <div class="guidelines-card">
+    <h3 class="guidelines-title">Permission Guidelines</h3>
+    <ul class="guidelines-list">
+      <li>View: User can see the page and its content</li>
+      <li>Create: User can add new entries</li>
+      <li>Edit: User can modify existing entries</li>
+      <li>Delete: User can remove entries</li>
+      <li>Create, Edit, and Delete permissions require View permission</li>
+    </ul>
+  </div>
+
+</div>
+
+
+<footer class="footer">
+  <p class="footer-text">© 2026 Sritech Engineering. All rights reserved.</p>
+</footer>

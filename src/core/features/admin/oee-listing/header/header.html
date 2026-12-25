@@ -1,0 +1,51 @@
+<header class="oee-header">
+
+  <!-- Left -->
+  <div class="header-left">
+
+    <button class="back-btn" (click)="goBack()">&#8592;</button>
+
+    <span class="page-title">OEE Monitoring</span>
+
+    <span class="status-badge" [class.stopped]="!isRunning">
+      <span class="dot"></span>
+
+      <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+        <circle
+          cx="6.5" cy="6.5" r="6"
+          [attr.stroke]="isRunning ? '#22c55e' : '#ef4444'"
+          stroke-width="1"/>
+        <polygon
+          points="5,4 10,6.5 5,9"
+          [attr.fill]="isRunning ? '#22c55e' : '#ef4444'"/>
+      </svg>
+
+      {{ status }}
+    </span>
+
+  </div>
+
+  <!-- Right -->
+  <div class="header-right">
+
+    <button class="nav-btn" (click)="downloadPDF()">
+      <svg width="14" height="14" viewBox="0 0 14 14"
+           fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M7 1v8M4 6l3 3 3-3"/>
+        <path d="M2 10v1.5a.5.5 0 00.5.5h9a.5.5 0 00.5-.5V10"/>
+      </svg>
+      Download PDF
+    </button>
+
+    <button class="nav-btn" (click)="logout()">
+      <svg width="14" height="14" viewBox="0 0 14 14"
+           fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M5 7h7M9 4.5l2.5 2.5L9 9.5"/>
+        <path d="M5 2.5H2.5A.5.5 0 002 3v8a.5.5 0 00.5.5H5"/>
+      </svg>
+      Logout
+    </button>
+
+  </div>
+
+</header>
